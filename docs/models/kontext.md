@@ -46,8 +46,6 @@ You can download the preconverted gguf weights from [FLUX.1-Kontext-dev-GGUF](ht
 
 ## Usage
 
-CLI examples use the [shared path and shell conventions](README.md#example-conventions).
-
 ### Web UI
 
 Follow the [Web UI guide](../../examples/server/README.md#web-ui) to start the
@@ -63,7 +61,37 @@ Slot IDs correspond to CLI component options: `diffusion_model` uses
 `--diffusion-model`, `llm` uses `--llm`, and `model` uses `-m` / `--model`.
 Select optional components when required by your checkpoint or task.
 
-### CLI
+### DGL
+
+| Example | Description |
+| --- | --- |
+| [Image editing](../../dgl-templates/flux/flux1-kontext-dev-edit.dgl) | Edit a reference image with FLUX.1 Kontext dev. |
+
+#### Run a script
+
+Edit paths, prompts and settings in the script's `var` block, then run from
+the repository root. Paths inside the script resolve from the working directory.
+
+**Windows (PowerShell)**
+
+```powershell
+.\build\bin\Release\sd-cli.exe -M dgl --script .\dgl-templates\flux\flux1-kontext-dev-edit.dgl
+```
+
+**Linux/macOS**
+
+```sh
+./build/bin/sd-cli -M dgl --script dgl-templates/flux/flux1-kontext-dev-edit.dgl
+```
+
+Choose another script from the table to run a different task. Add `--check`
+to validate syntax and types without loading weights. See the
+[shared run instructions](../dgl/README.md#run-an-example) for build paths
+and the server's file-access rules.
+
+### Legacy CLI
+
+CLI examples use the [shared path and shell conventions](README.md#example-conventions).
 
 - `--cfg-scale` is recommended to be set to 1.
 
@@ -77,8 +105,8 @@ For example:
 .\bin\Release\sd-cli.exe `
   --diffusion-model ..\models\diffusion_models\flux1-kontext-dev-q8_0.gguf `
   --vae ..\models\vae\ae.sft `
-  --clip_l ..\models\text_encoders\clip_l.safetensors `
-  --t5xxl ..\models\text_encoders\t5xxl_fp16.safetensors `
+  --clip_l ..\models\clip\clip_l.safetensors `
+  --t5xxl ..\models\clip\t5xxl_fp16.safetensors `
   -r .\flux1-dev-q8_0.png `
   -p "change 'flux.cpp' to 'kontext.cpp'" `
   --cfg-scale 1.0 `
@@ -93,8 +121,8 @@ For example:
 ./bin/sd-cli \
   --diffusion-model ../models/diffusion_models/flux1-kontext-dev-q8_0.gguf \
   --vae ../models/vae/ae.sft \
-  --clip_l ../models/text_encoders/clip_l.safetensors \
-  --t5xxl ../models/text_encoders/t5xxl_fp16.safetensors \
+  --clip_l ../models/clip/clip_l.safetensors \
+  --t5xxl ../models/clip/t5xxl_fp16.safetensors \
   -r ./flux1-dev-q8_0.png \
   -p "change 'flux.cpp' to 'kontext.cpp'" \
   --cfg-scale 1.0 \

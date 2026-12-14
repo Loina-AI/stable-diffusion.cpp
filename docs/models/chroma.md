@@ -45,8 +45,6 @@ You can download the preconverted gguf weights from [silveroxides/Chroma-GGUF](h
 
 ## Usage
 
-CLI examples use the [shared path and shell conventions](README.md#example-conventions).
-
 ### Web UI
 
 Follow the [Web UI guide](../../examples/server/README.md#web-ui) to start the
@@ -62,7 +60,37 @@ Slot IDs correspond to CLI component options: `diffusion_model` uses
 `--diffusion-model`, `llm` uses `--llm`, and `model` uses `-m` / `--model`.
 Select optional components when required by your checkpoint or task.
 
-### CLI
+### DGL
+
+| Example | Description |
+| --- | --- |
+| [Text to image](../../dgl-templates/chroma/chroma-unlocked-v40-txt2img.dgl) | Chroma Unlocked v40. |
+
+#### Run a script
+
+Edit paths, prompts and settings in the script's `var` block, then run from
+the repository root. Paths inside the script resolve from the working directory.
+
+**Windows (PowerShell)**
+
+```powershell
+.\build\bin\Release\sd-cli.exe -M dgl --script .\dgl-templates\chroma\chroma-unlocked-v40-txt2img.dgl
+```
+
+**Linux/macOS**
+
+```sh
+./build/bin/sd-cli -M dgl --script dgl-templates/chroma/chroma-unlocked-v40-txt2img.dgl
+```
+
+Choose another script from the table to run a different task. Add `--check`
+to validate syntax and types without loading weights. See the
+[shared run instructions](../dgl/README.md#run-an-example) for build paths
+and the server's file-access rules.
+
+### Legacy CLI
+
+CLI examples use the [shared path and shell conventions](README.md#example-conventions).
 
 #### Example
 
@@ -74,7 +102,7 @@ For example:
 .\bin\Release\sd-cli.exe `
   --diffusion-model ..\models\diffusion_models\chroma-unlocked-v40-q8_0.gguf `
   --vae ..\models\vae\ae.sft `
-  --t5xxl ..\models\text_encoders\t5xxl_fp16.safetensors `
+  --t5xxl ..\models\clip\t5xxl_fp16.safetensors `
   --model-args chroma_use_dit_mask=false `
   -p "a lovely cat holding a sign says 'chroma.cpp'" `
   --cfg-scale 4.0 `
@@ -89,7 +117,7 @@ For example:
 ./bin/sd-cli \
   --diffusion-model ../models/diffusion_models/chroma-unlocked-v40-q8_0.gguf \
   --vae ../models/vae/ae.sft \
-  --t5xxl ../models/text_encoders/t5xxl_fp16.safetensors \
+  --t5xxl ../models/clip/t5xxl_fp16.safetensors \
   --model-args chroma_use_dit_mask=false \
   -p "a lovely cat holding a sign says 'chroma.cpp'" \
   --cfg-scale 4.0 \

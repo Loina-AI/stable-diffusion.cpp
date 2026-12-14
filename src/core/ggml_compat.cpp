@@ -151,23 +151,6 @@ bool ggml_graph_cpy_use_counts(const ggml_cgraph* src, ggml_cgraph* dst) {
     }
     return true;
 }
-
-ggml_status ggml_backend_graph_compute_async_range(ggml_backend_t backend, ggml_cgraph* graph, int first, int last) {
-    if (!backend || !graph || first < 0 || last < first || last > graph->n_nodes) {
-        return GGML_STATUS_FAILED;
-    }
-    if (first == last) {
-        return GGML_STATUS_SUCCESS;
-    }
-    // ggml_graph_view is private and hidden by shared ggml builds.
-    ggml_cgraph view{};
-    view.n_nodes          = last - first;
-    view.nodes            = graph->nodes + first;
-    view.use_counts       = graph->use_counts;
-    view.visited_hash_set = graph->visited_hash_set;
-    view.order            = graph->order;
-    return ggml_backend_graph_compute_async(backend, &view);
-}
 #endif
 
 #ifdef SD_USE_UPSTREAM_GGML

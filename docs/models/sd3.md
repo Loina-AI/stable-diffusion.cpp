@@ -13,8 +13,6 @@ Stable Diffusion 3 and 3.5 generate images from text. The example below uses SD3
 
 ## Usage
 
-CLI examples use the [shared path and shell conventions](README.md#example-conventions).
-
 ### Web UI
 
 Follow the [Web UI guide](../../examples/server/README.md#web-ui) to start the
@@ -32,7 +30,37 @@ Slot IDs correspond to CLI component options: `diffusion_model` uses
 `--diffusion-model`, `llm` uses `--llm`, and `model` uses `-m` / `--model`.
 Select optional components when required by your checkpoint or task.
 
-### CLI
+### DGL
+
+| Example | Description |
+| --- | --- |
+| [Text to image](../../dgl-templates/sd3/sd3-5-large-txt2img.dgl) | Stable Diffusion 3.5 Large. |
+
+#### Run a script
+
+Edit paths, prompts and settings in the script's `var` block, then run from
+the repository root. Paths inside the script resolve from the working directory.
+
+**Windows (PowerShell)**
+
+```powershell
+.\build\bin\Release\sd-cli.exe -M dgl --script .\dgl-templates\sd3\sd3-5-large-txt2img.dgl
+```
+
+**Linux/macOS**
+
+```sh
+./build/bin/sd-cli -M dgl --script dgl-templates/sd3/sd3-5-large-txt2img.dgl
+```
+
+Choose another script from the table to run a different task. Add `--check`
+to validate syntax and types without loading weights. See the
+[shared run instructions](../dgl/README.md#run-an-example) for build paths
+and the server's file-access rules.
+
+### Legacy CLI
+
+CLI examples use the [shared path and shell conventions](README.md#example-conventions).
 
 #### SD3.5 Large
 
@@ -43,9 +71,9 @@ For example:
 ```powershell
 .\bin\Release\sd-cli.exe `
   -m ..\models\checkpoints\sd3.5_large.safetensors `
-  --clip_l ..\models\text_encoders\clip_l.safetensors `
-  --clip_g ..\models\text_encoders\clip_g.safetensors `
-  --t5xxl ..\models\text_encoders\t5xxl_fp16.safetensors `
+  --clip_l ..\models\clip\clip_l.safetensors `
+  --clip_g ..\models\clip\clip_g.safetensors `
+  --t5xxl ..\models\clip\t5xxl_fp16.safetensors `
   -p "a lovely cat holding a sign says \`"Stable diffusion 3.5 Large\`"" `
   --cfg-scale 4.5 `
   --sampling-method euler `
@@ -60,9 +88,9 @@ For example:
 ```sh
 ./bin/sd-cli \
   -m ../models/checkpoints/sd3.5_large.safetensors \
-  --clip_l ../models/text_encoders/clip_l.safetensors \
-  --clip_g ../models/text_encoders/clip_g.safetensors \
-  --t5xxl ../models/text_encoders/t5xxl_fp16.safetensors \
+  --clip_l ../models/clip/clip_l.safetensors \
+  --clip_g ../models/clip/clip_g.safetensors \
+  --t5xxl ../models/clip/t5xxl_fp16.safetensors \
   -p "a lovely cat holding a sign says \\\"Stable diffusion 3.5 Large\\\"" \
   --cfg-scale 4.5 \
   --sampling-method euler \

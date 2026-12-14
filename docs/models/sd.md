@@ -3,6 +3,8 @@
 Stable Diffusion 1.x, 2.x, and SDXL support text-to-image and image-to-image
 generation from single-file checkpoints.
 
+See [Textual Inversion Embeddings](../embeddings.md) for `--embd-dir` and `<embedding:...>` usage with SD 1.x/2.x/SDXL.
+
 ## Model files
 
 | Component | Weights and downloads | CLI option | Requirement |
@@ -14,8 +16,6 @@ generation from single-file checkpoints.
 | SDXL VAE | [`sdxl_vae-fp16-fix.safetensors`](https://huggingface.co/madebyollin/sdxl-vae-fp16-fix) | `--vae` | Use an override when required by the checkpoint |
 
 ## Usage
-
-CLI examples use the [shared path and shell conventions](README.md#example-conventions).
 
 ### Web UI
 
@@ -37,7 +37,43 @@ Slot IDs correspond to CLI component options: `diffusion_model` uses
 `--diffusion-model`, `llm` uses `--llm`, and `model` uses `-m` / `--model`.
 Select optional components when required by your checkpoint or task.
 
-### CLI
+### DGL
+
+| Example | Description |
+| --- | --- |
+| [SD 1.4](../../dgl-templates/sd/sd1-4-txt2img.dgl) | Text-to-image generation. |
+| [SD 1.5](../../dgl-templates/sd/sd1-5-txt2img.dgl) | Text-to-image generation. |
+| [SDXL](../../dgl-templates/sd/sdxl-txt2img.dgl) | Text-to-image generation. |
+| [SD 1.4 image to image](../../dgl-templates/sd/sd1-4-img2img.dgl) | Start from an existing image. |
+| [SD 1.5 ControlNet](../../dgl-templates/sd/sd1-5-controlnet.dgl) | Use a pose control image. |
+| [SD 1.5 inpainting](../../dgl-templates/sd/sd1-5-inpainting.dgl) | Use an inpainting checkpoint and mask. |
+| [NitroSD Realism / NitroFusion](../../dgl-templates/sd/nitrosd-realism-nitrofusion.dgl) | Explicit noise schedule and custom prediction transform. |
+
+#### Run a script
+
+Edit paths, prompts and settings in the script's `var` block, then run from
+the repository root. Paths inside the script resolve from the working directory.
+
+**Windows (PowerShell)**
+
+```powershell
+.\build\bin\Release\sd-cli.exe -M dgl --script .\dgl-templates\sd\sd1-4-txt2img.dgl
+```
+
+**Linux/macOS**
+
+```sh
+./build/bin/sd-cli -M dgl --script dgl-templates/sd/sd1-4-txt2img.dgl
+```
+
+Choose another script from the table to run a different task. Add `--check`
+to validate syntax and types without loading weights. See the
+[shared run instructions](../dgl/README.md#run-an-example) for build paths
+and the server's file-access rules.
+
+### Legacy CLI
+
+CLI examples use the [shared path and shell conventions](README.md#example-conventions).
 
 #### SD 1.4
 

@@ -11,8 +11,6 @@ MiniT2I uses a MiniT2I diffusion transformer and `google/flan-t5-large` as the t
 
 ## Usage
 
-CLI examples use the [shared path and shell conventions](README.md#example-conventions).
-
 ### Web UI
 
 Follow the [Web UI guide](../../examples/server/README.md#web-ui) to start the
@@ -28,9 +26,37 @@ Slot IDs correspond to CLI component options: `diffusion_model` uses
 `--diffusion-model`, `llm` uses `--llm`, and `model` uses `-m` / `--model`.
 Select optional components when required by your checkpoint or task.
 
-### CLI
+### DGL
 
-#### CUDA
+| Example | Description |
+| --- | --- |
+| [Text to image](../../dgl-templates/minit2i/minit2i-txt2img.dgl) | Text-to-image generation. |
+
+#### Run a script
+
+Edit paths, prompts and settings in the script's `var` block, then run from
+the repository root. Paths inside the script resolve from the working directory.
+
+**Windows (PowerShell)**
+
+```powershell
+.\build\bin\Release\sd-cli.exe -M dgl --script .\dgl-templates\minit2i\minit2i-txt2img.dgl
+```
+
+**Linux/macOS**
+
+```sh
+./build/bin/sd-cli -M dgl --script dgl-templates/minit2i/minit2i-txt2img.dgl
+```
+
+Choose another script from the table to run a different task. Add `--check`
+to validate syntax and types without loading weights. See the
+[shared run instructions](../dgl/README.md#run-an-example) for build paths
+and the server's file-access rules.
+
+### Legacy CLI
+
+CLI examples use the [shared path and shell conventions](README.md#example-conventions).
 
 **Windows (PowerShell)**
 
@@ -45,7 +71,7 @@ Select optional components when required by your checkpoint or task.
   --width 512 `
   --height 512 `
   --seed 42 `
-  --output minit2i_cuda.png
+  --output minit2i.png
 ```
 
 **Linux/macOS**
@@ -61,26 +87,5 @@ Select optional components when required by your checkpoint or task.
   --width 512 \
   --height 512 \
   --seed 42 \
-  --output minit2i_cuda.png
-```
-
-#### macOS with Metal
-
-**macOS (Metal)**
-
-```sh
-./bin/sd-cli \
-  --diffusion-model ../models/diffusion_models/minit2i/diffusion_pytorch_model.safetensors \
-  --t5xxl ../models/text_encoders/flan-t5-large/model.safetensors \
-  --prompt "a cat" \
-  --steps 100 \
-  --cfg-scale 6 \
-  --sampling-method euler \
-  --width 512 \
-  --height 512 \
-  --rng cpu \
-  --threads 8 \
-  --backend metal \
-  --seed 42 \
-  --output minit2i_metal.png
+  --output minit2i.png
 ```

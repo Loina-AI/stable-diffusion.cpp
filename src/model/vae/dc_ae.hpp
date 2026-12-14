@@ -363,7 +363,7 @@ namespace Sana {
             return restore_trailing_singleton_dims(GGMLRunner::compute(get_graph, n_threads, false), z.dim());
         }
 
-        sd::Tensor<float> vae_output_to_latents(const sd::Tensor<float>& output, std::shared_ptr<RNG>) override { return output; }
+        sd::Tensor<float> vae_output_to_latents(const sd::Tensor<float>& output, std::shared_ptr<RNG>, VAEPosterior, bool) override { return output; }
         sd::Tensor<float> diffusion_to_vae_latents(const sd::Tensor<float>& latents) override { return latents / 0.41407f; }
         sd::Tensor<float> vae_to_diffusion_latents(const sd::Tensor<float>& latents) override { return latents * 0.41407f; }
     };

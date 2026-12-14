@@ -82,7 +82,7 @@ namespace Sana {
             q        = std::dynamic_pointer_cast<RMSNorm>(blocks["norm_q"])->forward(ctx, q);
             k        = std::dynamic_pointer_cast<RMSNorm>(blocks["norm_k"])->forward(ctx, k);
             auto out = self ? linear_attention(ctx->ggml_ctx, q, k, v, heads)
-                            : ggml_ext_attention_ext(ctx, q, k, v, heads, mask, false, ctx->flash_attn_enabled);
+                            : ggml_ext_attention_ext(ctx, q, k, v, heads, mask, false, ctx->attn_type);
             return std::dynamic_pointer_cast<PaddedLinear>(blocks["to_out.0"])->forward(ctx, out);
         }
     };

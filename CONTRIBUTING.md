@@ -43,6 +43,12 @@ Link new documentation from [the documentation index](docs/README.md) or
 [the model index](docs/models/README.md), as appropriate. Keep supported model
 entries and their guide links in the project README.
 
+Use **DGL** for the language name in headings, prose, link text, UI labels,
+comments, logs, and diagnostics. Preserve literal spellings in commands, files,
+paths, and protocol or metadata fields, such as `-M dgl`, `.dgl`, `dgl-templates/`,
+and the metadata key `dgl`. Code identifiers follow their existing naming style,
+such as `sd_dgl_run`, `sd::dgl`, `SD_DGL_VALUE_TENSOR`, and `DglWorkspace`.
+
 ### Model Documentation
 
 Every new model or component integration must include a user guide in
@@ -60,7 +66,9 @@ omitting other sections when they have no content:
 - `Model files`, with component, weights/downloads, CLI option, and requirement
   columns. Include tokenizers, projectors, connectors, downloads, conversion, and
   required preprocessing.
-- `Usage`, with `Web UI` and `CLI` subsections where applicable. Link to the
+- `Usage`, with `Web UI`, `DGL`, and `Legacy CLI` subsections in that order
+  where applicable. Group DGL scripts in a task table with descriptive links;
+  put shared run instructions below the table. Link to the
   server's shared Web UI guide and list compatible recipes/components. Group
   complete CLI examples by task or variant within this section; do not add a
   separate `Quick start` or `Examples` section. Keep API usage in its own
@@ -71,9 +79,11 @@ omitting other sections when they have no content:
 
 Follow the [model example conventions](docs/models/README.md#example-conventions)
 for working directories and shell syntax. Provide Windows PowerShell and
-Linux/macOS forms of executable examples, using `.\bin\Release\sd-cli.exe` and
-`./bin/sd-cli` respectively from the build directory. Use the corresponding
-server paths for Web UI startup. Keep backend-specific examples clearly labeled.
+Linux/macOS forms of executable examples. Run DGL templates from the repository
+root using `.\build\bin\Release\sd-cli.exe` or `./build/bin/sd-cli`. Run legacy
+CLI examples from the build directory using `.\bin\Release\sd-cli.exe` or
+`./bin/sd-cli`. Use the corresponding server paths for Web UI startup. Keep
+backend-specific examples clearly labeled.
 Use multiline commands with mode and
 model components first, followed by inputs/prompts, sampling settings, dimensions,
 other model options, memory/backend options, and output/seed settings. Preserve
